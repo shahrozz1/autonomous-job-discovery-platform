@@ -5,6 +5,8 @@
 
 **Python · SQL (SQLite) · GitHub Actions · JavaScript**
 
+**Live dashboard: [shahrozz1.github.io/autonomous-job-discovery-platform](https://shahrozz1.github.io/autonomous-job-discovery-platform/)** (rebuilt every weekday morning)
+
 Job boards are full of reposts, ads and "entry-level" roles that want five years of experience. Roleful skips them. Every weekday it reads the career pages of 536 companies on its own, keeps the analyst and operations jobs, works out what each one really asks for, and puts the result in one searchable, scored list.
 
 | Run of November 24, 2026 | |
@@ -57,7 +59,7 @@ flowchart LR
 4. **Group** ([`dedupe.py`](roleful/dedupe.py)). Companies list one job once per city, or again when it expires. Postings with the same company and core title are compared by the five-word phrases they share.
 5. **Score** ([`score.py`](roleful/score.py)). Skills 35 points, experience 30, location 15, freshness 15, pay 5. Every score comes with its reasons.
 6. **Check** ([`sql/checks`](sql/checks)). Nine rules, each a query that returns the rows that break it. An error fails the run.
-7. **Publish** ([`daily.yml`](.github/workflows/daily.yml)). GitHub Actions runs all of this on weekday mornings and saves the dashboard. Postings that disappear are marked closed, so over time the data also shows how long jobs stay open.
+7. **Publish** ([`daily.yml`](.github/workflows/daily.yml)). GitHub Actions runs all of this on weekday mornings and publishes the dashboard to [GitHub Pages](https://shahrozz1.github.io/autonomous-job-discovery-platform/). Postings that disappear are marked closed, so over time the data also shows how long jobs stay open.
 
 ## How accurate is it?
 
